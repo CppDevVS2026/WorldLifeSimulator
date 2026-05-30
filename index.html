@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Life Simulator</title>
+  <meta name="description" content="A full life simulator: sign in to your PC, found a tech empire, and build your own operating systems." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- BOOT SCREEN -->
+  <section id="boot" class="screen boot-screen">
+    <div class="boot-logo">⊞ WorldOS</div>
+    <div class="boot-spinner"></div>
+    <div id="boot-status" class="boot-status">Starting WorldOS…</div>
+    <div class="boot-foot">World Life Simulator</div>
+  </section>
+
+  <!-- LOGIN SCREEN -->
+  <section id="login" class="screen login-screen hidden">
+    <div class="login-clock">
+      <div id="login-time" class="login-time">09:00</div>
+      <div id="login-date" class="login-date">Monday, Day 1</div>
+    </div>
+    <div class="login-card">
+      <div class="login-avatar">🧑‍💻</div>
+      <div id="login-name" class="login-username">New User</div>
+
+      <!-- New game form -->
+      <div id="new-game" class="login-form">
+        <p class="login-hint">Welcome. Create your account to begin your life.</p>
+        <label>Your name
+          <input id="np-name" type="text" maxlength="18" placeholder="e.g. Alex Carter" autocomplete="off" />
+        </label>
+        <label>Set a password
+          <input id="np-pass" type="password" maxlength="24" placeholder="Choose a password" autocomplete="off" />
+        </label>
+        <button id="np-create" class="btn btn-primary">Create account</button>
+      </div>
+
+      <!-- Returning login form -->
+      <div id="returning" class="login-form hidden">
+        <label>Password
+          <input id="lp-pass" type="password" maxlength="24" placeholder="Enter password" autocomplete="off" />
+        </label>
+        <div id="lp-error" class="login-error hidden">Incorrect password. Try again.</div>
+        <button id="lp-signin" class="btn btn-primary">Sign in</button>
+        <button id="lp-reset" class="btn btn-ghost btn-sm">Delete account &amp; start over</button>
+      </div>
+    </div>
+    <div class="login-foot">World Life Simulator · WorldOS</div>
+  </section>
+
+  <!-- DESKTOP -->
+  <section id="desktop" class="screen desktop hidden">
+    <div id="desktop-icons" class="desktop-icons"></div>
+    <div id="windows" class="windows-layer"></div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <button id="start-btn" class="start-btn" title="Start">⊞</button>
+      <div id="taskbar-apps" class="taskbar-apps"></div>
+      <div class="tray">
+        <div class="tray-stat" title="Cash"><span class="tray-ico">💵</span><span id="tray-money">$0</span></div>
+        <div class="tray-stat" title="Energy"><span class="tray-ico">⚡</span><span id="tray-energy">100%</span></div>
+        <div class="tray-clock">
+          <div id="tray-time">09:00</div>
+          <div id="tray-date">Day 1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start menu -->
+    <div id="start-menu" class="start-menu hidden"></div>
+  </section>
+
+  <!-- Notifications -->
+  <div id="toasts" class="toasts"></div>
+
+  <!-- Modal layer -->
+  <div id="modal-root" class="modal-root hidden"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
